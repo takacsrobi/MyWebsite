@@ -1050,7 +1050,7 @@ img {
 .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .pad-prompt {
-    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+    position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%) translateY(20px);
     z-index: 35; display: inline-flex; align-items: center; gap: 0.7rem;
     padding: 0.72rem 1.25rem; border-radius: 999px;
     background: rgba(12, 18, 32, 0.95);

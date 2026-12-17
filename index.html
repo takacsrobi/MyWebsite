@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Takács Róbert — Interactive Portfolio</title>
-    <link rel="stylesheet" href="style.css?v=20261217f">
+    <link rel="stylesheet" href="style.css?v=20261217h">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body data-mode="chooser" data-theme="sunset">
+<body data-mode="chooser" data-theme="day">
 
     <!-- =====================================================
          1. ENTRY MODE CHOOSER (Website vs 3D Interactive World)
@@ -445,8 +445,11 @@
                 </button>
 
                 <div class="hud-tools">
-                    <button id="themeToggleBtn" class="hud-icon-btn" title="Switch Lighting: Golden Sunset / Neon Night / Vibrant Day">
-                        <i class="fas fa-cloud-sun"></i>
+                    <button id="cameraToggleBtn" class="hud-icon-btn" title="Switch Camera: Diorama / Supercar Chase / Free 360° Orbit (C)">
+                        <i class="fas fa-cube"></i>
+                    </button>
+                    <button id="themeToggleBtn" class="hud-icon-btn" title="Switch Lighting: Vibrant Day / Golden Sunset / Neon Night">
+                        <i class="fas fa-sun"></i>
                     </button>
                     <button id="soundToggleBtn" class="hud-icon-btn" title="Toggle Sound">
                         <i class="fas fa-volume-high"></i>
@@ -478,6 +481,7 @@
             <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span>
             <span><kbd>Shift</kbd> Turbo</span>
             <span><kbd>Space</kbd> Hop</span>
+            <span><kbd>C</kbd> Cam</span>
             <span><kbd>H</kbd> Horn</span>
             <span><kbd>R</kbd> Reset</span>
             <span><kbd>ESC</kbd> Menu</span>
@@ -510,9 +514,15 @@
     </div>
 
     <script src="lib/three.min.js"></script>
-    <script src="js/data.js?v=20261217f"></script>
-    <script src="js/audio.js?v=20261217f"></script>
-    <script src="js/world.js?v=20261217f"></script>
-    <script src="js/app.js?v=20261217f"></script>
+    <script src="js/data.js?v=20261217w"></script>
+    <script src="js/audio.js?v=20261217w"></script>
+    <script src="js/textures.js?v=20261217w"></script>
+    <script src="js/shaders.js?v=20261217w"></script>
+    <script src="js/postfx.js?v=20261217w"></script>
+    <script src="js/car.js?v=20261217w"></script>
+    <script src="js/world-nature.js?v=20261217w"></script>
+    <script src="js/world-zones.js?v=20261217w"></script>
+    <script src="js/world.js?v=20261217w"></script>
+    <script src="js/app.js?v=20261217w"></script>
 </body>
 </html>
