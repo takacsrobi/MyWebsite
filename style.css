@@ -577,6 +577,8 @@ img {
     z-index: 1;
 }
 
+.c-mobile-brand { display: none; }
+
 .c-content section {
     padding: 5.5rem 2.5rem;
     display: flex; flex-direction: column; justify-content: center;
@@ -1225,11 +1227,11 @@ kbd {
 }
 
 @media (max-width: 768px) {
-    .mode-chooser { padding: 0.8rem; }
-    .chooser-card { padding: 1.2rem 1.05rem 1.15rem; border-radius: 22px; }
-    .chooser-header { flex-direction: row; text-align: left; gap: 0.85rem; margin-bottom: 0.9rem; }
-    .chooser-avatar { width: 64px; height: 64px; }
-    .chooser-badge { font-size: 0.65rem; padding: 0.2rem 0.6rem; margin-bottom: 0.32rem; }
+    .mode-chooser { padding: 0.75rem; }
+    .chooser-card { padding: 1.1rem 0.92rem 1.05rem; border-radius: 22px; }
+    .chooser-header { flex-direction: row; text-align: left; gap: 0.72rem; margin-bottom: 0.85rem; }
+    .chooser-avatar { width: 58px; height: 58px; }
+    .chooser-badge { font-size: 0.6rem; padding: 0.2rem 0.52rem; gap: 0.35rem; margin-bottom: 0.32rem; white-space: nowrap; }
     .chooser-title-wrap h1 { font-size: 1.32rem; line-height: 1.15; }
     .chooser-role { font-size: 0.78rem; }
     .chooser-stats { padding: 0.6rem 0; margin-bottom: 0.85rem; }
@@ -1252,88 +1254,229 @@ kbd {
     .option-body p { font-size: 0.76rem; line-height: 1.45; margin-bottom: 0.3rem; }
     .option-cta { grid-column: 2; font-size: 0.8rem; }
 
-    /* Classic mobile view */
-    .scroll-progress { left: 0; }
-    .mode-switch-pill.to-3d { top: 12px; right: 12px; padding: 0.46rem 0.88rem; font-size: 0.78rem; }
+    /* ===== CLASSIC MOBILE-ONLY REDESIGN (Native App Feel, Desktop Untouched) ===== */
+    .scroll-progress { left: 0; top: 54px; height: 2px; z-index: 48; }
+
+    /* Sleek fixed mobile top app bar backdrop so 3D World button NEVER overlaps card titles! */
+    .classic-view::before {
+        content: '';
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 54px;
+        z-index: 44;
+        background: rgba(11, 14, 22, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .c-mobile-brand {
+        position: fixed;
+        top: 0; left: 12px;
+        height: 54px;
+        z-index: 46;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    .c-mb-badge {
+        width: 30px; height: 30px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #1e90ff, #6366f1);
+        color: #fff;
+        font-weight: 800; font-size: 0.78rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: 0 3px 10px rgba(30, 144, 255, 0.35);
+    }
+
+    .c-mb-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #f8fafc;
+        letter-spacing: -0.01em;
+    }
+
+    .mode-switch-pill.to-3d {
+        top: 10px; right: 12px;
+        height: 34px;
+        padding: 0 0.85rem;
+        font-size: 0.75rem;
+        gap: 0.4rem;
+        z-index: 46;
+        box-shadow: 0 4px 16px rgba(139, 92, 246, 0.38);
+    }
 
     .c-sidebar {
-        width: 100%; height: calc(58px + env(safe-area-inset-bottom, 0px));
+        width: 100%; height: calc(60px + env(safe-area-inset-bottom, 0px));
         left: 0; right: 0; bottom: 0; top: auto; flex-direction: row;
-        padding: 0 0.5rem env(safe-area-inset-bottom, 0px);
-        border-radius: 16px 16px 0 0; border-right: none;
-        border-top: 1px solid rgba(56, 189, 248, 0.25);
-        background: rgba(10, 13, 20, 0.94);
+        padding: 0 0.65rem env(safe-area-inset-bottom, 0px);
+        border-radius: 18px 18px 0 0; border-right: none;
+        border-top: 1px solid rgba(56, 189, 248, 0.24);
+        background: rgba(11, 14, 22, 0.96);
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+        z-index: 46;
     }
     .c-logo, .c-nav-divider, .c-social-links { display: none; }
     .c-nav-links { flex-direction: row; justify-content: space-around; gap: 0; }
     .c-nav-links li { width: auto; }
-    .c-nav-links a { width: 44px; height: 40px; border-radius: 12px; font-size: 1.05rem; }
+    .c-nav-links a {
+        width: 44px; height: 42px; border-radius: 13px; font-size: 1.04rem;
+        display: flex; align-items: center; justify-content: center;
+    }
     .c-nav-links a::before, .c-sidebar [data-tooltip]::after { display: none; }
-    .c-content { margin-left: 0; padding-bottom: 76px; }
-    .c-content section { padding: 2.5rem 1.05rem; }
-    .c-section-header { margin-bottom: 1.6rem; }
-    .c-section-title { font-size: 1.7rem; }
 
-    .c-hero-section { min-height: calc(100svh - 58px); padding-top: 3.4rem; padding-bottom: 1.8rem; justify-content: center; }
-    .c-hero-image img { width: 150px; height: 150px; }
-    .c-hero-ring { width: 176px; height: 176px; }
-    .c-hero-glow { width: 160px; height: 160px; }
-    .c-hero-text h1 { font-size: 1.9rem; }
-    .c-hero-text h2 { font-size: 0.94rem; margin-bottom: 1.4rem; }
-    .c-hero-actions { width: 100%; gap: 0.6rem; margin-bottom: 1.25rem; }
-    .c-hero-actions > * { flex: 1 1 44%; padding: 0.7rem 0.75rem; font-size: 0.82rem; }
-    .c-hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding-top: 1rem; }
-    .c-hero-stat { align-items: center; padding: 0 0.3rem; }
-    .c-hero-stat:not(:first-child) { padding-left: 0.3rem; }
-    .c-hero-stat strong { font-size: 1.08rem; }
-    .c-hero-stat span { font-size: 0.68rem; white-space: normal; }
+    .c-content { margin-left: 0; padding-top: 54px; padding-bottom: 80px; }
+    .c-content section { padding: 2.1rem 1rem; scroll-margin-top: 56px; }
+    .c-section-header { margin-bottom: 1.35rem; }
+    .c-section-eyebrow { font-size: 0.68rem; margin-bottom: 0.3rem; }
+    .c-section-title { font-size: 1.55rem; }
+
+    /* Mobile Hero */
+    .c-hero-section {
+        min-height: calc(100svh - 114px);
+        padding-top: 1.35rem;
+        padding-bottom: 1.6rem;
+        justify-content: center;
+    }
+    .c-hero-content { gap: 1.45rem; }
+    .c-hero-visual { padding: 0.6rem 0; }
+    .c-hero-image img { width: 138px; height: 138px; border-width: 2.5px; }
+    .c-hero-ring { width: 162px; height: 162px; }
+    .c-hero-glow { width: 150px; height: 150px; }
+    .c-hero-status { font-size: 0.72rem; padding: 0.3rem 0.78rem; margin-bottom: 0.85rem; }
+    .c-hero-text h1 { font-size: 1.82rem; margin-bottom: 0.45rem; }
+    .c-hero-text h2 { font-size: 0.92rem; margin-bottom: 1.25rem; line-height: 1.35; }
+    .c-hero-actions { width: 100%; gap: 0.55rem; margin-bottom: 1.15rem; }
+    .c-hero-actions > * { flex: 1 1 44%; padding: 0.72rem 0.75rem; font-size: 0.82rem; border-radius: 13px; }
+    .c-hero-stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+        padding: 0.82rem 0.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .c-hero-stat { align-items: center; text-align: center; padding: 0 0.25rem; }
+    .c-hero-stat:not(:first-child) { padding-left: 0.25rem; }
+    .c-hero-stat strong { font-size: 1.05rem; }
+    .c-hero-stat span { font-size: 0.66rem; white-space: normal; line-height: 1.25; }
     .c-scroll-cue { display: none; }
 
+    /* Mobile Projects — Crisp Centered Icon Tiles & Elevated Cards! */
     .c-projects-grid { grid-template-columns: 1fr; gap: 0.85rem; }
     .c-project-bubble {
-        max-width: 100%; aspect-ratio: auto; border-radius: 20px; padding: 1rem 1.05rem;
-        display: grid; grid-template-columns: 48px 1fr; column-gap: 0.9rem; row-gap: 0.25rem;
-        text-align: left; justify-items: start;
+        max-width: 100%; aspect-ratio: auto; border-radius: 18px;
+        padding: 1.05rem 1.1rem;
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        column-gap: 0.95rem;
+        row-gap: 0.28rem;
+        text-align: left;
+        justify-items: start;
+        align-items: start;
+        background: linear-gradient(145deg, color-mix(in srgb, var(--bubble-accent) 12%, rgba(18, 24, 36, 0.96)) 0%, rgba(14, 19, 29, 0.96) 62%);
+        border: 1px solid color-mix(in srgb, var(--bubble-accent) 30%, rgba(255, 255, 255, 0.08));
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    .c-project-icon {
-        grid-column: 1; grid-row: 1 / span 3; width: 48px; height: 48px; border-radius: 14px;
-        background: color-mix(in srgb, var(--bubble-accent) 16%, transparent);
-        display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin: 0; align-self: center;
+    .c-project-bubble:hover { transform: none; }
+    .c-project-bubble .c-project-icon {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        background: color-mix(in srgb, var(--bubble-accent) 16%, rgba(15, 23, 42, 0.7));
+        border: 1px solid color-mix(in srgb, var(--bubble-accent) 35%, transparent);
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1;
+        font-size: 1.32rem;
+        margin: 0;
+        align-self: center;
+    }
+    .c-project-bubble .c-project-icon::before {
+        display: block;
+        line-height: 1;
     }
     .c-project-bubble h3, .c-project-bubble p, .c-project-tag { grid-column: 2; }
-    .c-project-bubble p { font-size: 0.78rem; margin-bottom: 0.3rem; }
+    .c-project-bubble h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.08rem; line-height: 1.25; }
+    .c-project-bubble p { font-size: 0.79rem; line-height: 1.48; margin-bottom: 0.38rem; color: #9aa7b8; }
+    .c-project-tag { font-size: 0.7rem; padding: 0.22rem 0.68rem; }
 
-    .c-about-profile { grid-template-columns: 88px 1fr; align-items: center; padding: 0.95rem; gap: 0.95rem; }
-    .c-about-photo-wrap { width: 88px; height: 88px; min-height: 0; border-radius: 14px; }
-    .c-about-facts { padding: 0; border: none; background: transparent; gap: 0.4rem; }
-    .c-about-facts span { font-size: 0.78rem; }
-    .c-about-intro, .c-about-interests { padding: 1.2rem 1.15rem; grid-template-columns: 1fr; }
+    /* Mobile About Me */
+    .c-about-bento { gap: 0.9rem; }
+    .c-bento-card { border-radius: 18px; }
+    .c-bento-card:hover { transform: none; }
+    .c-about-profile { grid-template-columns: 78px 1fr; align-items: center; padding: 0.95rem 1rem; gap: 0.95rem; }
+    .c-about-photo-wrap { width: 78px; height: 78px; min-height: 0; border-radius: 15px; border: 1.5px solid rgba(56, 189, 248, 0.38); }
+    .c-about-facts { padding: 0; border: none; background: transparent; gap: 0.38rem; }
+    .c-about-facts span { font-size: 0.78rem; gap: 0.55rem; color: #cbd5e1; }
+    .c-about-facts i { width: 15px; text-align: center; flex-shrink: 0; }
+    .c-about-intro { padding: 1.15rem 1.15rem; gap: 0; }
+    .c-about-interests { padding: 1.15rem 1.15rem; grid-template-columns: 1fr; gap: 1rem; }
+    .c-about-intro h3, .c-about-interests h3 { font-size: 1.16rem; margin-bottom: 0.45rem; }
+    .c-about-intro p, .c-about-interests p { font-size: 0.83rem; line-height: 1.62; }
+    .c-interest-chips { gap: 0.45rem; margin-top: 0.85rem; }
+    .c-interest-chip { font-size: 0.74rem; padding: 0.28rem 0.68rem; }
+    .c-about-meme-wrap img { max-height: 205px; object-fit: cover; }
 
-    .c-exp-timeline { padding-left: 1.45rem; gap: 1rem; }
-    .c-exp-timeline::before { left: 5px; }
-    .c-exp-item::before { left: -1.45rem; top: 1.35rem; width: 12px; height: 12px; }
-    .c-exp-card { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: 1.1rem; }
-    .c-exp-logo { width: 78px; height: 48px; border-radius: 10px; }
+    /* Mobile Work Experience — Compact Sleek Timeline Cards */
+    .c-exp-timeline { padding-left: 1.3rem; gap: 0.9rem; }
+    .c-exp-timeline::before { left: 4.5px; top: 18px; bottom: 18px; }
+    .c-exp-item::before { left: -1.3rem; top: 1.35rem; width: 11px; height: 11px; border-width: 2.5px; }
+    .c-exp-card {
+        flex-direction: column; align-items: stretch; gap: 0.72rem;
+        padding: 1.05rem 1.05rem; border-radius: 17px;
+    }
+    .c-exp-card:hover { transform: none; }
+    .c-exp-logo { width: 76px; height: 46px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); }
+    .c-exp-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-bottom: 0.25rem; }
+    .c-exp-header h3 { font-size: 1.02rem; line-height: 1.3; }
+    .c-exp-date { font-size: 0.71rem; padding: 0.2rem 0.65rem; }
+    .c-exp-company { font-size: 0.85rem; margin-bottom: 0.35rem; }
+    .c-exp-desc { font-size: 0.8rem; line-height: 1.52; }
 
-    .c-edu-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .c-edu-banner { height: 92px; }
-    .c-edu-body { padding: 1.1rem 1.15rem; }
+    /* Mobile Education */
+    .c-edu-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+    .c-edu-card { border-radius: 18px; }
+    .c-edu-card:hover { transform: none; }
+    .c-edu-banner { height: 88px; }
+    .c-edu-body { padding: 1.05rem 1.1rem 1.15rem; }
+    .c-edu-badges { gap: 0.45rem; margin-bottom: 0.65rem; }
+    .c-edu-date, .c-edu-level { font-size: 0.7rem; padding: 0.2rem 0.62rem; }
+    .c-edu-body h3 { font-size: 1.04rem; margin-bottom: 0.35rem; }
+    .c-edu-school { display: inline; font-size: 0.79rem; line-height: 1.45; margin-bottom: 0.35rem; }
+    .c-edu-school i { margin-left: 0.25rem; font-size: 0.7rem; }
+    .c-edu-meta { padding-top: 0.6rem; font-size: 0.78rem; }
 
+    /* Mobile Skills — Balanced 2x2 Bento Grid with Centered Icons */
     .c-skills-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-    .c-skill-card { padding: 1.1rem 0.8rem; border-radius: 16px; }
-    .c-skill-icon-box { width: 50px; height: 50px; border-radius: 13px; margin-bottom: 0.65rem; }
-    .c-skill-icon-box i { font-size: 1.4rem; }
-    .c-skill-icon { height: 1.4rem; }
-    .c-skill-card h3 { font-size: 0.92rem; }
-    .c-skill-card p { font-size: 0.73rem; }
+    .c-skill-card {
+        padding: 1.1rem 0.85rem 1rem; border-radius: 17px;
+        justify-content: flex-start;
+    }
+    .c-skill-card:hover { transform: none; }
+    .c-skill-icon-box {
+        width: 48px; height: 48px; border-radius: 14px; margin-bottom: 0.68rem;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .c-skill-icon-box i { font-size: 1.35rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
+    .c-skill-icon { height: 1.35rem; }
+    .c-skill-card h3 { font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .c-skill-card p { font-size: 0.73rem; line-height: 1.48; }
 
-    .c-content footer { padding: 1.5rem 1.05rem 2rem; }
-    .c-footer-card { padding: 1.75rem 1.15rem 1.35rem; }
-    .c-contact-icons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-    .c-contact-pill { justify-content: center; padding: 0.66rem 0.8rem; font-size: 0.82rem; }
+    /* Mobile Contact Footer */
+    .c-content footer { padding: 1.2rem 1rem 1.8rem; }
+    .c-footer-card { padding: 1.55rem 1.1rem 1.25rem; border-radius: 20px; }
+    .c-footer-card h3 { font-size: 1.55rem; }
+    .c-footer-sub { font-size: 0.82rem; margin-bottom: 1.25rem; }
+    .c-contact-icons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-bottom: 1.35rem; }
+    .c-contact-pill { justify-content: center; padding: 0.68rem 0.75rem; font-size: 0.8rem; border-radius: 12px; }
     .c-contact-pill:first-child { grid-column: 1 / -1; }
-    .c-footer-bottom { justify-content: center; text-align: center; }
-    .c-scroll-top { bottom: 72px; right: 14px; width: 40px; height: 40px; }
+    .c-footer-bottom { justify-content: center; text-align: center; padding-top: 1rem; font-size: 0.76rem; }
+    .c-scroll-top { bottom: 72px; right: 12px; width: 38px; height: 38px; border-radius: 11px; z-index: 45; }
 
     /* 3D mobile top bar */
     .hud-top { top: 8px; left: 8px; right: 8px; gap: 0.28rem; }
