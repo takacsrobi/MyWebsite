@@ -8,7 +8,7 @@ class PortfolioWorld {
         this.scene = scene;
         this.renderer = renderer;
         this.data = data;
-        this.theme = "day"; // "day" | "sunset" | "night"
+        this.theme = "sunset"; // "day" | "sunset" | "night"
         this.autoSeason = PortfolioWorld.detectCurrentSeason();
         this.season = this.autoSeason;
 

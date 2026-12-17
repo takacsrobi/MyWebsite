@@ -20,7 +20,7 @@
         { id: "sunset", icon: "fa-cloud-sun", toast: "🌅 Golden Sunset Lighting" },
         { id: "night",  icon: "fa-moon",      toast: "🌙 Neon Night Lighting" }
     ];
-    let themeIdx = 0;
+    let themeIdx = 1; // Default: Golden Sunset Lighting
 
     const SEASONS = [
         { id: "winter", label: "Winter", icon: "fa-snowflake", toast: "❄️ Winter — Snowy World & Frozen River" },
