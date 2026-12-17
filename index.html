@@ -6,186 +6,339 @@
     <title>Takács Róbert</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <nav class="sidebar">
-        <a href="#home" class="logo">TR</a>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-grid"></div>
+        <div class="cursor-glow" id="cursorGlow"></div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <nav class="sidebar" aria-label="Main navigation">
+        <a href="#home" class="logo" data-tooltip="Home" aria-label="Home">
+            <span>TR</span>
+        </a>
+
+        <div class="nav-divider" aria-hidden="true"></div>
+
         <ul class="nav-links">
-            <li><a href="#about" title="About me"><i class="fas fa-user"></i></a></li>
-            <li><a href="#work" title="Jobs"><i class="fas fa-briefcase"></i></a></li>
-            <li><a href="#education" title="Education"><i class="fas fa-graduation-cap"></i></a></li>
-            <li><a href="#skills" title="Skils"><i class="fas fa-tools"></i></a></li>
+            <li><a href="#home" class="active" data-tooltip="Home" aria-label="Home"><i class="fas fa-house"></i></a></li>
+            <li><a href="#projects" data-tooltip="Projects" aria-label="Projects"><i class="fas fa-folder-open"></i></a></li>
+            <li><a href="#about" data-tooltip="About me" aria-label="About me"><i class="fas fa-user"></i></a></li>
+            <li><a href="#work" data-tooltip="Work Experience" aria-label="Work Experience"><i class="fas fa-briefcase"></i></a></li>
+            <li><a href="#education" data-tooltip="Education" aria-label="Education"><i class="fas fa-graduation-cap"></i></a></li>
+            <li><a href="#skills" data-tooltip="Skills" aria-label="Skills"><i class="fas fa-tools"></i></a></li>
         </ul>
+
+        <div class="nav-divider" aria-hidden="true"></div>
+
         <div class="social-links">
-            <a href="https://github.com/takacsrobi" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/takacsrobi/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/takacsrobi" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/takacsrobi/" target="_blank" rel="noopener noreferrer" data-tooltip="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#contact" data-tooltip="Contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
         </div>
     </nav>
 
     <main class="content">
-        
+
         <section id="home" class="hero-section">
             <div class="hero-content">
                 <div class="hero-text">
-                    <h1><span class="highlight">Takács Róbert</span>.</h1>
-                    <h2>Computer Science Engineering Student</h2>
-                    <p>1 year IT experience • C# • Web development • IT Operations</p>
-                    <a href="#contact" class="btn-primary">Contact me</a>
+                    <div class="hero-status">
+                        <span class="live-dot"></span>
+                        <span>Computer Science Engineering Student</span>
+                    </div>
+                    <h1>Hi, I'm <span class="highlight">Takács Róbert</span>.</h1>
+                    <h2>Test Automation Framework Developer @ evosoft</h2>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Contact me</span>
+                        </a>
+                        <a href="#projects" class="btn-secondary">
+                            <i class="fas fa-folder-open"></i>
+                            <span>View Projects</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>1+ yr</strong>
+                            <span>IT Experience</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>4</strong>
+                            <span>GitHub Projects</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>BSc</strong>
+                            <span>Óbuda University</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="hero-image">
-                    <img src="profil.jpg" alt="Takács Róbert">
+
+                <div class="hero-visual">
+                    <div class="hero-glow" aria-hidden="true"></div>
+                    <div class="hero-ring" aria-hidden="true"></div>
+                    <div class="hero-image">
+                        <img src="profil.jpg" alt="Takács Róbert">
+                    </div>
                 </div>
+            </div>
+
+            <a href="#projects" class="scroll-cue" aria-label="Scroll to Projects">
+                <span>Scroll to explore</span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </section>
+
+        <section id="projects">
+            <div class="section-header">
+                <span class="section-eyebrow">Portfolio</span>
+                <h2 class="section-title">Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <a href="https://github.com/takacsrobi/Tumor-project-based-on-ODE-modell-basic" target="_blank" rel="noopener noreferrer" class="project-bubble">
+                    <i class="fas fa-dna project-icon"></i>
+                    <h3>Tumor Growth Surrogate</h3>
+                    <p>Neural network surrogate for an ODE tumor growth simulator with ~1,800× speedup.</p>
+                    <span class="project-tag"><i class="fab fa-github"></i> Python · Neural Net</span>
+                </a>
+                <a href="https://github.com/takacsrobi/Brain-MRI-Classification" target="_blank" rel="noopener noreferrer" class="project-bubble">
+                    <i class="fas fa-brain project-icon"></i>
+                    <h3>Brain MRI Classification</h3>
+                    <p>Brain tumor MRI classification with image processing and SVM (94.4% accuracy).</p>
+                    <span class="project-tag"><i class="fab fa-github"></i> Python · ML</span>
+                </a>
+                <a href="https://github.com/takacsrobi/red-wine-quality-prediction-ml" target="_blank" rel="noopener noreferrer" class="project-bubble">
+                    <i class="fas fa-wine-glass project-icon"></i>
+                    <h3>Red Wine Quality ML</h3>
+                    <p>Predicting red wine ratings from 11 lab features using regression and decision trees.</p>
+                    <span class="project-tag"><i class="fab fa-github"></i> Python · Data Science</span>
+                </a>
+                <a href="https://github.com/takacsrobi/SetBro" target="_blank" rel="noopener noreferrer" class="project-bubble">
+                    <i class="fas fa-dumbbell project-icon"></i>
+                    <h3>SetBro</h3>
+                    <p>Offline Android &amp; Windows workout tracker built with C#, .NET MAUI, and SQLite.</p>
+                    <span class="project-tag"><i class="fab fa-github"></i> C# · .NET MAUI</span>
+                </a>
             </div>
         </section>
 
         <section id="about">
-            <h2 class="section-title">About me</h2>
-            <div class="about-container">
-                <div class="about-card">
-                    <img src="aboutme.jpg" alt="Takács Róbert" class="card-img">
-                    <div class="card-text">
-                        <h3>Introduction</h3>
-                        <p>Hi, I'm Róbert Takács, an enthusiastic Computer Science Engineering student at Óbuda University. My passion for the world of IT began at a young age, and ever since, I have been continuously exploring and learning new technologies. I enjoy problem-solving and creative challenges.</p>
+            <div class="section-header">
+                <span class="section-eyebrow">Background</span>
+                <h2 class="section-title">About me</h2>
+            </div>
+            <div class="about-bento">
+                <div class="bento-card about-profile">
+                    <div class="about-photo-wrap">
+                        <img src="aboutme.jpg" alt="Takács Róbert">
+                    </div>
+                    <div class="about-facts">
+                        <span><i class="fas fa-graduation-cap"></i> Óbuda University · CS BSc</span>
+                        <span><i class="fas fa-briefcase"></i> evosoft Hungary Kft.</span>
+                        <span><i class="fas fa-location-dot"></i> Budapest · Szombathely</span>
                     </div>
                 </div>
-                <div class="about-card reverse">
-                    <img src="vs.jpg" alt="VS said no" class="card-img wide">
-                    <div class="card-text">
+
+                <div class="bento-card about-intro">
+                    <span class="bento-eyebrow"><i class="fas fa-user"></i> Who I am</span>
+                    <h3>Introduction</h3>
+                    <p>Hi, I'm Róbert Takács, an enthusiastic Computer Science Engineering student at Óbuda University. My passion for the world of IT began at a young age, and ever since, I have been continuously exploring and learning new technologies. I enjoy problem-solving and creative challenges.</p>
+                </div>
+
+                <div class="bento-card about-interests">
+                    <div class="about-interests-text">
+                        <span class="bento-eyebrow"><i class="fas fa-compass"></i> Beyond code</span>
                         <h3>Interests</h3>
-                        <p>In my free time, I enjoy experimenting with new development techniques. Additionally, I love reading tech-related books, especially on cybersecurity and computer networks, going on hikes, and unwinding at the gym on a weekly basis.</p>
+                        <p>In my free time, I enjoy exploring software development and reading tech-related articles, with a strong focus on building and testing AI and neural networks. Outside of tech, I love going on hikes and unwinding at the gym on a weekly basis.</p>
+                        <div class="interest-chips">
+                            <span class="interest-chip"><i class="fas fa-code"></i> Software Dev</span>
+                            <span class="interest-chip"><i class="fas fa-diagram-project"></i> AI &amp; Neural Nets</span>
+                            <span class="interest-chip"><i class="fas fa-mountain"></i> Hiking</span>
+                            <span class="interest-chip"><i class="fas fa-dumbbell"></i> Gym</span>
+                        </div>
+                    </div>
+                    <div class="about-meme-wrap">
+                        <img src="vs.jpg" alt="VS said no">
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="work">
-    <h2 class="section-title">Work Experience</h2>
-    <div class="grid-container">
-        <div class="grid-item">
-            <div class="grid-img-wrapper">
-                <a href="https://www.evosoft.hu/" target="_blank">
-                    <img src="evosoft.jpg" alt="evosoft">
-                </a>
+            <div class="section-header">
+                <span class="section-eyebrow">Career</span>
+                <h2 class="section-title">Work Experience</h2>
             </div>
-            <div class="grid-content">
-                <h3>Test Automation Framework Developer</h3>
-                <span class="date">May 2026 - Present</span>
-                <p>evosoft Hungary Kft.</p>
-            </div>
-        </div>
+            <div class="exp-timeline">
+                <div class="exp-item current">
+                    <div class="exp-card">
+                        <a href="https://www.evosoft.hu/" target="_blank" rel="noopener noreferrer" class="exp-logo logo-evosoft">
+                            <img src="evosoft.jpg" alt="evosoft">
+                        </a>
+                        <div class="exp-body">
+                            <div class="exp-header">
+                                <h3>Test Automation Framework Developer</h3>
+                                <span class="exp-date current-badge"><span class="live-dot"></span> May 2026 – Present</span>
+                            </div>
+                            <a href="https://www.evosoft.hu/" target="_blank" rel="noopener noreferrer" class="exp-company">evosoft Hungary Kft. <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <p class="exp-desc">Developing automated test frameworks and C# test suites for Siemens SINAMICS drives.</p>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="grid-item">
-            <div class="grid-img-wrapper">
-                <a href="https://www.szerencsejatek.hu" target="_blank">
-                    <img src="SzerencsejatekZrt.jpg" alt="Szerencsejáték Zrt">
-                </a>
-            </div>
-            <div class="grid-content">
-                <h3>Test Automation Intern</h3>
-                <span class="date">February 2026 - April 2026</span>
-                <p>Szerencsejáték Zrt.</p>
-            </div>
-        </div>
+                <div class="exp-item">
+                    <div class="exp-card">
+                        <a href="https://www.szerencsejatek.hu" target="_blank" rel="noopener noreferrer" class="exp-logo logo-szerencsejatek">
+                            <img src="SzerencsejatekZrt.jpg" alt="Szerencsejáték Zrt">
+                        </a>
+                        <div class="exp-body">
+                            <div class="exp-header">
+                                <h3>Test Automation Intern</h3>
+                                <span class="exp-date">February 2026 – April 2026</span>
+                            </div>
+                            <a href="https://www.szerencsejatek.hu" target="_blank" rel="noopener noreferrer" class="exp-company">Szerencsejáték Zrt. <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <p class="exp-desc">Hands-on internship focused on software test automation and quality assurance.</p>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="grid-item">
-            <div class="grid-img-wrapper">
-                <a href="https://www.danucem.hu" target="_blank">
-                    <img src="Danucem_.jpg" alt="Danucem">
-                </a>
+                <div class="exp-item">
+                    <div class="exp-card">
+                        <a href="https://www.danucem.hu" target="_blank" rel="noopener noreferrer" class="exp-logo logo-danucem">
+                            <img src="Danucem_.jpg" alt="Danucem">
+                        </a>
+                        <div class="exp-body">
+                            <div class="exp-header">
+                                <h3>IT Operations Trainee</h3>
+                                <span class="exp-date">March 2025 – February 2026</span>
+                            </div>
+                            <a href="https://www.danucem.hu" target="_blank" rel="noopener noreferrer" class="exp-company">Danucem Magyarország Kft. <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <p class="exp-desc">11 months supporting enterprise IT operations, system administration, and troubleshooting.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="grid-content">
-                <h3>IT Operations Trainee</h3>
-                <span class="date">March 2025 - February 2026</span>
-                <p>Danucem Magyarország Kft.</p>
-            </div>
-            </div>
-        </div>
         </section>
-                
-        <section id="education">
-    <h2 class="section-title">Education</h2>
-    <div class="timeline">
-        <div class="timeline-item">
-            <div class="timeline-img">
-                <a href="https://uni-obuda.hu" target="_blank">
-                    <img src="oe.jpg" alt="Óbuda University">
-                </a>
-            </div>
-            <div class="timeline-content">
-                <h3>Computer Science Engineering, BSc</h3>
-                <h4>Óbuda University</h4>
-                <p>2023 - Present</p>
-            </div>
-        </div>
 
-        <div class="timeline-item">
-            <div class="timeline-img">
-                <a href="https://iskola.szent-norbert.hu/" target="_blank">
-                    <img src="premo.png" alt="Premontrei High School">
-                </a>
+        <section id="education">
+            <div class="section-header">
+                <span class="section-eyebrow">Academic</span>
+                <h2 class="section-title">Education</h2>
             </div>
-            <div class="timeline-content">
-                <h3>General Certificate of Secondary Education</h3>
-                <h4>Premontrei Rendi Szent Norbert Gimnázium</h4>
-                <p>2018 - 2023</p>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <a href="https://uni-obuda.hu" target="_blank" rel="noopener noreferrer" class="edu-banner oe">
+                        <img src="oe.jpg" alt="Óbuda University">
+                    </a>
+                    <div class="edu-body">
+                        <div class="edu-badges">
+                            <span class="edu-date current-badge"><span class="live-dot"></span> 2023 – Present</span>
+                            <span class="edu-level">BSc</span>
+                        </div>
+                        <h3>Computer Science Engineering, BSc</h3>
+                        <a href="https://uni-obuda.hu" target="_blank" rel="noopener noreferrer" class="edu-school">Óbuda University <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <span class="edu-meta"><i class="fas fa-location-dot"></i> Budapest, Hungary</span>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <a href="https://iskola.szent-norbert.hu/" target="_blank" rel="noopener noreferrer" class="edu-banner premo">
+                        <img src="premo.png" alt="Premontrei High School">
+                    </a>
+                    <div class="edu-body">
+                        <div class="edu-badges">
+                            <span class="edu-date">2018 – 2023</span>
+                            <span class="edu-level">High School</span>
+                        </div>
+                        <h3>General Certificate of Secondary Education</h3>
+                        <a href="https://iskola.szent-norbert.hu/" target="_blank" rel="noopener noreferrer" class="edu-school">Premontrei Rendi Szent Norbert Gimnázium <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <span class="edu-meta"><i class="fas fa-location-dot"></i> Szombathely, Hungary</span>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-</section>
-                                                                                                                                                                                                 
+        </section>
+
         <section id="skills">
-            <h2 class="section-title">Skills</h2>
+            <div class="section-header">
+                <span class="section-eyebrow">Expertise</span>
+                <h2 class="section-title">Skills</h2>
+            </div>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <i class="fab fa-cuttlefish"></i>
+                    <div class="skill-icon-box">
+                        <svg class="skill-icon" width="61" height="48" viewBox="0 0 61 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C#">
+                            <path d="M40.85 9.86 A22 22 0 1 0 40.85 38.14 L33.19 31.71 A12 12 0 1 1 33.19 16.29 Z" />
+                            <rect x="43.3" y="14" width="3.4" height="20" rx="0.7" />
+                            <rect x="51.3" y="14" width="3.4" height="20" rx="0.7" />
+                            <rect x="39" y="18.3" width="20" height="3.4" rx="0.7" />
+                            <rect x="39" y="26.3" width="20" height="3.4" rx="0.7" />
+                        </svg>
+                    </div>
                     <h3>C#</h3>
-                    <p>I gained my experience at Óbuda University as well as through private tutoring from a software developer.</p>
+                    <p>I write automated tests in C# for Siemens SINAMICS drives as part of my daily work.</p>
                 </div>
                 <div class="skill-card">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML/CSS</h3>
-                    <p>I learned autodidactically from my own resources, so its presence is a relevant project in itself.</p>
+                    <div class="skill-icon-box">
+                        <i class="fas fa-gears"></i>
+                    </div>
+                    <h3>Test Automation</h3>
+                    <p>I develop and maintain automated testing frameworks to ensure software reliability and quality.</p>
                 </div>
                 <div class="skill-card">
-                    <i class="fab fa-js"></i>
-                    <h3>JavaScript</h3>
-                    <p>I use it to complement the websites I create.</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fas fa-database"></i>
-                    <h3>SQL</h3>
-                    <p>At university, I learned to create queries, filters, and modifications in SQL. We also had some insight into PL/SQL (Oracle SQL).</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-linux"></i>
-                    <h3>Linux</h3>
-                    <p>I took an Operating Systems course, where I leared Linux system administration at an advanced level.</p>
-                </div>
-                 <div class="skill-card">
-                    <i class="fab fa-windows"></i>
+                    <div class="skill-icon-box">
+                        <i class="fas fa-server"></i>
+                    </div>
                     <h3>IT Operations</h3>
-                    <p>11 months of working experience</p>
+                    <p>11 months of hands-on experience in enterprise IT operations, systems, and troubleshooting.</p>
                 </div>
-            </section>
+                <div class="skill-card">
+                    <div class="skill-icon-box">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Tools</h3>
+                    <p>I actively integrate AI tools into my daily workflow to speed up coding, debugging, and problem-solving.</p>
+                </div>
+            </div>
+        </section>
 
         <footer id="contact">
-            <div class="footer-content">
+            <div class="footer-card">
+                <span class="section-eyebrow">Get in touch</span>
                 <h3>Contact me</h3>
+                <p class="footer-sub">Open to interesting technical challenges, collaborations, and conversations.</p>
                 <div class="contact-icons">
-                    <a href="mailto:takacsrobi27@gmail.com"><i class="fas fa-envelope"></i> takacsrobi27@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/takacsrobi/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    <p><i class="fas fa-map-marker-alt"></i> Budapest III.ker | 9700 Szombathely</p>
+                    <a href="mailto:takacsrobi27@gmail.com" class="contact-pill">
+                        <i class="fas fa-envelope"></i>
+                        <span>takacsrobi27@gmail.com</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/takacsrobi/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/takacsrobi" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
                 </div>
-                <p class="copyright">&copy; 2026 Takács Róbert</p>
+                <div class="footer-bottom">
+                    <p class="footer-location"><i class="fas fa-map-marker-alt"></i> Budapest XI.ker | Szombathely</p>
+                    <p class="copyright">&copy; 2026 Takács Róbert</p>
+                </div>
             </div>
         </footer>
 
     </main>
 
-    <button id="scrollTop">↑</button>
+    <button id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
     <script src="script.js"></script>
 </body>
 </html>
-
